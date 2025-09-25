@@ -63,6 +63,7 @@ const jsonLd = songJsonLd({
   base,
   slug,
 });
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 <App>
   <Fragment slot="head">
@@ -82,7 +83,7 @@ const jsonLd = songJsonLd({
     {Object.entries(seo.alternate).map(([lang, href]) => (
       <link rel="alternate" hreflang={lang} href={href} />
     ))}
-    <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+    <script type="application/ld+json" set:html={jsonLdString}></script>
   </Fragment>
   <header class="mb-8 border-b pb-4">
     <h1 class="mb-2 text-3xl font-bold">{song.data.title}</h1>
